@@ -41,6 +41,8 @@ public class ArbolHuffMan {
      */
     public String crear()
     {
+        
+        /**
         ListaS<NodoHuffman> lista = new ListaS();
         
         char [] abecedario = {'a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z'};
@@ -63,6 +65,43 @@ public class ArbolHuffMan {
     
         return "cadena= "+cadena +"\n"
                 + "Paso Frecuencia: "+lista.toString();
+        */
+        
+        
+        ListaS<NodoHuffman> lista = new ListaS();
+        ListaS l = new ListaS();
+        for (int i = 0; i < cadena.length(); i++) {
+            l.insertarAlFinal((cadena.charAt(i)));
+        }
+        
+        ListaS letra = new ListaS();
+        //ListaS rep = new ListaS();
+
+        for(int y = 0; y < l.getTamanio(); y++){
+            int cont = 0;
+            if(letra.esta(l.get(y)) == false){
+                for(int x = 0; x < l.getTamanio(); x++){                    
+                    if(l.get(y) == l.get(x)){
+                        if(letra.esta(l.get(x)) == false){
+                            letra.insertarAlInicio(l.get(x));
+                            cont = cont +1;
+                        }else if(letra.esta(l.get(x)) == true){
+                            cont = cont +1;
+                        }                        
+                    }
+                }
+                //ya debe tener las repeticiones de la posicion Y
+                NodoHuffman nodo = new NodoHuffman((char) l.get(y), cont);
+                lista.insertarAlFinal(nodo);               
+            }else{
+                
+            }
+
+            //li.insertarAlInicio(l.get(y));
+        }
+ 
+        return "cadena= "+cadena +"\n"
+                + "Paso Frecuencia: "+lista.toString();        
     }
     
     public int contarCaracteres(String cadena, char caracter) {
