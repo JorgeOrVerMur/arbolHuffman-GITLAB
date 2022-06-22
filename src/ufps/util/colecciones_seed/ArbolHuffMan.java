@@ -41,8 +41,40 @@ public class ArbolHuffMan {
      */
     public String crear()
     {
+        ListaS<NodoHuffman> lista = new ListaS();
+        
+        char [] abecedario = {'a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z'};
+        for(int x=0;x<abecedario.length;x++) {
+            int contador = 0;
+            for(int y = 0;y<cadena.length();y++) {
+                if ((cadena.charAt(y)==abecedario[x])){
+                        contador++;
+                }
+                else if((cadena.charAt(y)==abecedario[x] && y !=(abecedario[x]))) {
+                    System.out.println("");
+                }
+            }
+            if (contador > 0) {
+                NodoHuffman nodo = new NodoHuffman(abecedario[x], contador);
+                lista.insertarAlFinal(nodo);
+            }
+                        
+        }
     
-        return ":)";
+        return "cadena= "+cadena +"\n"
+                + "Paso Frecuencia: "+lista.toString();
+    }
+    
+    public int contarCaracteres(String cadena, char caracter) {
+        int posicion, contador = 0;
+        //se busca la primera vez que aparece
+        posicion = cadena.indexOf(caracter);
+        while (posicion != -1) { //mientras se encuentre el caracter
+            contador++;           //se cuenta
+            //se sigue buscando a partir de la posición siguiente a la encontrada                                 
+            posicion = cadena.indexOf(caracter, posicion + 1);
+        }
+        return contador;
     }
     
     /**

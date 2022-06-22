@@ -5,10 +5,18 @@
  */
 package ufps.vistas;
 
+import ufps.util.colecciones_seed.ArbolHuffMan;
+
 /**
  *
  * @author Jorge Orlando Vera
  */
 public class pruebaHuffman {
     
+    public static void main(String args[]) {
+        ArbolHuffMan h = new ArbolHuffMan("sistemas");
+        
+        System.out.println(""+h.crear());
+
+    }
 }

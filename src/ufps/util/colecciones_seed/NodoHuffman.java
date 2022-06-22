@@ -23,8 +23,10 @@ public class NodoHuffman {
         this.derecho = derecho;
     }
 
-    
-    
+    public NodoHuffman(char letra, int repeticion) {
+        this.letra = letra;
+        this.repeticion = repeticion;
+    }
     
     public char getLetra() {
         return letra;
@@ -56,6 +58,11 @@ public class NodoHuffman {
 
     public void setDerecho(NodoHuffman derecho) {
         this.derecho = derecho;
+    }
+
+    @Override
+    public String toString() {
+        return "("+letra + ","+ repeticion+")";
     }
     
     
