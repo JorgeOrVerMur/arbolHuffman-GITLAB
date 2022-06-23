@@ -39,43 +39,27 @@ public class ArbolHuffMan {
      * 
      * @return un String con la secuencia de pasos.
      */
-    public String crear()
-    {
+    public String crear(){
         
-        /**
-        ListaS<NodoHuffman> lista = new ListaS();
+        ListaS<NodoHuffman> lista = contarCaracteres();
+        ColaP orden = ordenar(lista);
         
-        char [] abecedario = {'a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z'};
-        for(int x=0;x<abecedario.length;x++) {
-            int contador = 0;
-            for(int y = 0;y<cadena.length();y++) {
-                if ((cadena.charAt(y)==abecedario[x])){
-                        contador++;
-                }
-                else if((cadena.charAt(y)==abecedario[x] && y !=(abecedario[x]))) {
-                    System.out.println("");
-                }
-            }
-            if (contador > 0) {
-                NodoHuffman nodo = new NodoHuffman(abecedario[x], contador);
-                lista.insertarAlFinal(nodo);
-            }
-                        
-        }
-    
+        ListaS<NodoHuffman> la = insercion(orden);
+ 
         return "cadena= "+cadena +"\n"
-                + "Paso Frecuencia: "+lista.toString();
-        */
-        
-        
+                + "Paso Frecuencia: "+lista.toString()+"\n"
+                + "Ordenar Frecuencia: "+ orden.toString() +"\n"
+                + "Paso "+"UNCONT"+": "+ la.toString() +"\n"
+                + "Paso "+"UNCONT"+": "+ "METODO" +"\n";      
+    }
+    
+    private ListaS<NodoHuffman> contarCaracteres() {
         ListaS<NodoHuffman> lista = new ListaS();
         ListaS l = new ListaS();
         for (int i = 0; i < cadena.length(); i++) {
             l.insertarAlFinal((cadena.charAt(i)));
         }
-        
         ListaS letra = new ListaS();
-        //ListaS rep = new ListaS();
 
         for(int y = 0; y < l.getTamanio(); y++){
             int cont = 0;
@@ -83,38 +67,52 @@ public class ArbolHuffMan {
                 for(int x = 0; x < l.getTamanio(); x++){                    
                     if(l.get(y) == l.get(x)){
                         if(letra.esta(l.get(x)) == false){
-                            letra.insertarAlInicio(l.get(x));
-                            cont = cont +1;
+                            letra.insertarAlFinal(l.get(x));
+                            cont++;
                         }else if(letra.esta(l.get(x)) == true){
-                            cont = cont +1;
+                            cont++;
                         }                        
                     }
                 }
                 //ya debe tener las repeticiones de la posicion Y
                 NodoHuffman nodo = new NodoHuffman((char) l.get(y), cont);
                 lista.insertarAlFinal(nodo);               
-            }else{
-                
             }
-
-            //li.insertarAlInicio(l.get(y));
         }
- 
-        return "cadena= "+cadena +"\n"
-                + "Paso Frecuencia: "+lista.toString();        
+        
+        return lista;
     }
     
-    public int contarCaracteres(String cadena, char caracter) {
-        int posicion, contador = 0;
-        //se busca la primera vez que aparece
-        posicion = cadena.indexOf(caracter);
-        while (posicion != -1) { //mientras se encuentre el caracter
-            contador++;           //se cuenta
-            //se sigue buscando a partir de la posición siguiente a la encontrada                                 
-            posicion = cadena.indexOf(caracter, posicion + 1);
+    private ColaP<NodoHuffman> ordenar(ListaS<NodoHuffman> lista){
+        ColaP<NodoHuffman> lis = new ColaP();
+        
+        for (int i = 0; i < lista.getTamanio(); i++) {
+            lis.enColar(lista.get(i), (lista.get(i).getRepeticion()*-1));
         }
-        return contador;
+        return lis;
     }
+    
+    private ListaS<NodoHuffman> insercion(ColaP ordenado){
+        ListaS<NodoHuffman> arbol = new ListaS();
+        for (int i = 0; i < ordenado.getTamanio(); i++) {
+            arbol.insertarAlFinal((NodoHuffman)ordenado.deColar());
+        }
+        
+        
+        NodoHuffman izq = (NodoHuffman)arbol.get(0);
+        NodoHuffman der = (NodoHuffman)arbol.get(1);
+        
+        
+        //unen los nodos
+        NodoHuffman nodo = new NodoHuffman('\u0000', (izq.getRepeticion()+der.getRepeticion()), izq, der); //'\u0000' → null
+        
+        arbol.insertarAlFinal(nodo);
+        
+        
+        return arbol;
+    }
+    
+    
     
     /**
      * Obtiene en una cadena todas las ramas del árbol.
@@ -150,7 +148,8 @@ public class ArbolHuffMan {
      */
     public String getCodificación()
     {
-        return "";
+        return ":))";
     }
+    
     
 }

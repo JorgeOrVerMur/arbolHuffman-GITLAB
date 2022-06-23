@@ -13,10 +13,19 @@ import ufps.util.colecciones_seed.ArbolHuffMan;
  */
 public class pruebaHuffman {
     
+//    public static void main(String[] args) {
+//        Gui_Huffman vista = new Gui_Huffman();
+//        vista.setVisible(true);
+//        vista.setTitle("GUI-HUFFMAN");
+//        
+//    }
+    
     public static void main(String args[]) {
         ArbolHuffMan h = new ArbolHuffMan("sistemas");
         
         System.out.println(""+h.crear());
+        
 
     }
+   
 }
