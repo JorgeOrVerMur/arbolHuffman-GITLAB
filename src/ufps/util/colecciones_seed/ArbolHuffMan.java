@@ -42,13 +42,14 @@ public class ArbolHuffMan {
     public String crear(){
         
         ListaS<NodoHuffman> lista = contarCaracteres();
+        ListaC listaa = ordenarR(lista);
         ColaP orden = ordenar(lista);
-        
+        ColaP clon= orden.clonar();
         ListaS<NodoHuffman> la = insercion(orden);
  
         return "cadena= "+cadena +"\n"
                 + "Paso Frecuencia: "+lista.toString()+"\n"
-                + "Ordenar Frecuencia: "+ orden.toString() +"\n"
+                + "Ordenar Frecuencia: "+ listaa.toString() +"\n"
                 + "Paso "+"UNCONT"+": "+ la.toString() +"\n"
                 + "Paso "+"UNCONT"+": "+ "METODO" +"\n";      
     }
@@ -83,6 +84,7 @@ public class ArbolHuffMan {
         return lista;
     }
     
+    
     private ColaP<NodoHuffman> ordenar(ListaS<NodoHuffman> lista){
         ColaP<NodoHuffman> lis = new ColaP();
         
@@ -92,11 +94,37 @@ public class ArbolHuffMan {
         return lis;
     }
     
+
+    private ListaC<NodoHuffman> ordenarR(ListaS<NodoHuffman> lista){
+        ListaC<NodoHuffman> lis = new ListaC();        
+        for (int i = 0; i < lista.getTamanio(); i++) {
+            //lis.enColar(lista.get(i), (lista.get(i).getRepeticion()*-1));
+            lis.insertarAlFinal(lista.get(i));
+        }
+        for (int i = 0; i < lis.getTamanio(); i++) {
+            int actual = 0;
+            int compa = 0;
+            //(s,3)->(i,1)->(t,1)->(e,1)->(m,1)->(a,1)->
+            for (int y = 0 ; y < lis.getTamanio() ; y++) {
+                actual =lis.get(i).getRepeticion();
+                compa = lis.get(y).getRepeticion();
+                if(actual > compa){
+                    lis.insertarAlFinal(lis.get(i));
+                    lis.eliminar(i);
+                }else{       
+                }
+            }
+        }        
+        return lis;
+    }    
+
+    
     private ListaS<NodoHuffman> insercion(ColaP ordenado){
         ListaS<NodoHuffman> arbol = new ListaS();
         for (int i = 0; i < ordenado.getTamanio(); i++) {
             arbol.insertarAlFinal((NodoHuffman)ordenado.deColar());
         }
+        //System.out.println("EL ARBOL"+ arbol.toString());
         
         
         NodoHuffman izq = (NodoHuffman)arbol.get(0);
